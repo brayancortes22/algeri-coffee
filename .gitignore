@@ -16,4 +16,5 @@ uploads/productos/*
 Thumbs.db
 .vscode/
 .idea/
+.vercel/
 *.log
