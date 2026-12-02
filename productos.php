@@ -25,12 +25,10 @@ require __DIR__ . '/templates/header.php';
         <input type="search" name="q" value="<?= Security::e($search) ?>" class="form-control" placeholder="Buscar café, frappé...">
       </div>
       <div class="col-sm-auto">
-        <select name="categoria" class="form-select" aria-label="Filtrar por categoría">
+        <select name="categoria" class="form-select filter-select" aria-label="Filtrar por categoría">
           <option value="">Todas las categorías</option>
           <?php foreach ($categories as $cat): ?>
-            <option value="<?= Security::e($cat) ?>" <?= $category === $cat ? 'selected' : '' ?>>
-              <?= Security::e($cat) ?>
-            </option>
+            <option value="<?= Security::e($cat) ?>" <?= $category === $cat ? 'selected' : '' ?>><?= Security::e($cat) ?></option>
           <?php endforeach; ?>
         </select>
       </div>

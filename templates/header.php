@@ -34,42 +34,42 @@ $pageTitle = $pageTitle ?? $cfg['business']['name'];
       <div class="algeri-banner-wrap">
         <img src="assets/img/brand/banner-algeri.png" alt="Algeri Coffee - Café de Algeciras, Huila" class="algeri-banner">
       </div>
-      <nav class="navbar navbar-expand-lg algeri-navbar" aria-label="Navegación principal">
+      <nav class="navbar navbar-expand-lg algeri-navbar" data-bs-theme="dark" aria-label="Navegación principal">
         <div class="container-fluid px-3">
-          <a class="navbar-brand d-flex align-items-center gap-2" href="index.php">
+          <a class="navbar-brand d-flex align-items-center gap-2 text-nowrap" href="index.php">
             <img src="assets/img/brand/logo-colibri.jpg" alt="Logo Algeri Coffee" class="brand-avatar">
             <span>Algeri Coffee</span>
           </a>
           <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#algeriNav" aria-controls="algeriNav" aria-expanded="false" aria-label="Alternar navegación">
-            <span class="navbar-toggler-icon"></span>
+            <i class="bi bi-list fs-3 text-white"></i>
           </button>
           <div class="collapse navbar-collapse" id="algeriNav">
             <ul class="navbar-nav me-auto mb-2 mb-lg-0">
               <li class="nav-item">
-                <a class="nav-link <?= $activePage === 'inicio' ? 'active' : '' ?>" href="index.php">
+                <a class="nav-link text-nowrap <?= $activePage === 'inicio' ? 'active' : '' ?>" href="index.php">
                   <i class="bi bi-house-door me-1"></i>Inicio
                 </a>
               </li>
               <li class="nav-item">
-                <a class="nav-link <?= $activePage === 'productos' ? 'active' : '' ?>" href="productos.php">
+                <a class="nav-link text-nowrap <?= $activePage === 'productos' ? 'active' : '' ?>" href="productos.php">
                   <i class="bi bi-cup-hot me-1"></i>Productos
                 </a>
               </li>
               <?php if ($isAdmin): ?>
               <li class="nav-item">
-                <a class="nav-link <?= $activePage === 'cargar' ? 'active' : '' ?>" href="cargar.php">
-                  <i class="bi bi-cloud-arrow-up me-1"></i>Gestionar / Cargar
+                <a class="nav-link text-nowrap <?= $activePage === 'cargar' ? 'active' : '' ?>" href="cargar.php">
+                  <i class="bi bi-cloud-arrow-up me-1"></i>Gestionar
                 </a>
               </li>
               <li class="nav-item">
-                <a class="nav-link <?= $activePage === 'reporte' ? 'active' : '' ?>" href="reporte.php">
-                  <i class="bi bi-file-earmark-bar-graph me-1"></i>Reporte Ventas
+                <a class="nav-link text-nowrap <?= $activePage === 'reporte' ? 'active' : '' ?>" href="reporte.php">
+                  <i class="bi bi-file-earmark-bar-graph me-1"></i>Reportes
                 </a>
               </li>
               <?php endif; ?>
               <li class="nav-item">
-                <a class="nav-link" href="index.php#quienes-somos">
-                  <i class="bi bi-info-circle me-1"></i>Quiénes somos
+                <a class="nav-link text-nowrap" href="index.php#quienes-somos">
+                  <i class="bi bi-info-circle me-1"></i>Nosotros
                 </a>
               </li>
             </ul>
