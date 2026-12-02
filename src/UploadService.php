@@ -38,7 +38,7 @@ final class UploadService
         $ext = $cfg['allowed_mimes'][$mime];
         $fileName = 'prod_' . bin2hex(random_bytes(8)) . '.' . $ext;
         $relPath = $cfg['dir_relative'] . '/' . $fileName;
-        $targetDir = appConfig()['root_path'] . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $cfg['dir_relative']);
+        $targetDir = $cfg['dir_path'];
 
         if (!is_dir($targetDir)) {
             mkdir($targetDir, 0775, true);

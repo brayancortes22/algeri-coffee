@@ -98,10 +98,11 @@ final class ProductRepository
         $stmt = $pdo->prepare('DELETE FROM productos WHERE id = :id');
         $deleted = $stmt->execute([':id' => $id]);
 
-        // Solo elimina archivos subidos dinámicamente en uploads/productos/
+        // Solo elimina archivos subidos dinámicamente
         $imgPath = (string) $product['Imagen'];
-        if ($deleted && str_starts_with($imgPath, 'uploads/productos/')) {
-            $full = appConfig()['root_path'] . DIRECTORY_SEPARATOR . str_replace('/', DIRECTORY_SEPARATOR, $imgPath);
+        $cfg = appConfig();
+        if ($deleted && (str_starts_with($imgPath, 'uploads/productos/') || str_starts_with($imgPath, 'tmp-uploads/'))) {
+            $full = $cfg['uploads']['dir_path'] . DIRECTORY_SEPARATOR . basename($imgPath);
             if (is_file($full)) {
                 @unlink($full);
             }

@@ -1,6 +1,9 @@
 <?php
 declare(strict_types=1);
 
+require_once dirname(__DIR__) . '/config/app.php';
+require_once __DIR__ . '/CookieSessionHandler.php';
+
 /**
  * Utilidades de seguridad: sesión segura, CSRF, Honeypot, escape XSS y rate limit.
  */
@@ -9,6 +12,13 @@ final class Security
     public static function ensureSession(): void
     {
         if (session_status() === PHP_SESSION_NONE) {
+            $cfg = appConfig();
+            if ($cfg['is_serverless'] && PHP_SAPI !== 'cli') {
+                if (ob_get_level() === 0) {
+                    ob_start();
+                }
+                session_set_save_handler(new CookieSessionHandler($cfg['app_key']), true);
+            }
             session_set_cookie_params([
                 'httponly' => true,
                 'samesite' => 'Lax',
@@ -115,6 +125,9 @@ final class Security
 
     public static function redirect(string $path): never
     {
+        if (session_status() === PHP_SESSION_ACTIVE) {
+            session_write_close();
+        }
         header('Location: ' . $path);
         exit;
     }
