@@ -42,3 +42,11 @@ $biz = appConfig()['business'];
   <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js" crossorigin="anonymous"></script>
 </body>
 </html>
+<?php
+if (session_status() === PHP_SESSION_ACTIVE && appConfig()['is_serverless']) {
+    session_write_close();
+}
+if (ob_get_level() > 0 && appConfig()['is_serverless']) {
+    ob_end_flush();
+}
+?>

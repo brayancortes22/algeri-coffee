@@ -51,11 +51,24 @@ function appConfig(): array
 
     $rootPath = dirname(__DIR__);
     loadEnvFile($rootPath . DIRECTORY_SEPARATOR . '.env');
+    $isServerless = envValue('VERCEL', '') !== '';
+    $defaultSqlite = $isServerless
+        ? sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'algericoffee.sqlite'
+        : $rootPath . DIRECTORY_SEPARATOR . str_replace(
+            ['/', '\\'],
+            DIRECTORY_SEPARATOR,
+            envValue('DB_SQLITE_PATH', 'database/algericoffee.sqlite')
+        );
+    $uploadDirPath = $isServerless
+        ? sys_get_temp_dir() . DIRECTORY_SEPARATOR . 'algeri_uploads'
+        : $rootPath . DIRECTORY_SEPARATOR . 'uploads' . DIRECTORY_SEPARATOR . 'productos';
 
     $config = [
         'app_name' => envValue('APP_NAME', 'Algeri Coffee'),
         'app_env' => envValue('APP_ENV', 'local'),
+        'app_key' => envValue('APP_KEY', 'algeri-coffee-sena-2023-session-key'),
         'app_url' => envValue('APP_URL', 'http://localhost:8088'),
+        'is_serverless' => $isServerless,
         'root_path' => $rootPath,
         'db' => [
             'driver' => strtolower(envValue('DB_DRIVER', 'sqlite')),
@@ -64,11 +77,7 @@ function appConfig(): array
             'name' => envValue('DB_NAME', 'algericoffee'),
             'user' => envValue('DB_USER', 'root'),
             'pass' => envValue('DB_PASS', ''),
-            'sqlite_path' => $rootPath . DIRECTORY_SEPARATOR . str_replace(
-                ['/', '\\'],
-                DIRECTORY_SEPARATOR,
-                envValue('DB_SQLITE_PATH', 'database/algericoffee.sqlite')
-            ),
+            'sqlite_path' => $defaultSqlite,
         ],
         'business' => [
             'name' => 'Algeri Coffee',
@@ -79,7 +88,8 @@ function appConfig(): array
             'currency_symbol' => '$',
         ],
         'uploads' => [
-            'dir_relative' => 'uploads/productos',
+            'dir_path' => $uploadDirPath,
+            'dir_relative' => $isServerless ? 'tmp-uploads' : 'uploads/productos',
             'max_bytes' => (int) envValue('UPLOAD_MAX_BYTES', '2097152'),
             'allowed_mimes' => [
                 'image/jpeg' => 'jpg',
